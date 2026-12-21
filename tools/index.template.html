@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[title]]</title>
+  <meta name="description" content="[[description]]">
+  <link rel="canonical" href="[[canonical]]">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="[[ad.client]]">
+  <meta name="theme-color" content="#0b3d5c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="키워드 황금비율 판독기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="[[title]]">
+  <meta property="og:description" content="[[shortDescription]]">
+  <meta property="og:url" content="[[canonical]]">
+  <meta property="og:image" content="[[ogImage]]">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[[title]]">
+  <meta name="twitter:description" content="[[shortDescription]]">
+  <meta name="twitter:image" content="[[ogImage]]">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=[[ad.client]]" crossorigin="anonymous"></script>
+  <script type="application/ld+json"><!--JSONLD--></script>
+  <script src="/data.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">🔍 <span>키워드 황금비율 판독기</span></a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#board">오늘의 틈새</a>
+        <a href="#guide">등급 안내</a>
+        <a href="#faq">FAQ</a>
+        <a href="/privacy">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">블로거 · 유튜버 · 자영업자를 위한 무료 틈새 키워드 도구</p>
+      <h1>키워드 황금비율 판독기</h1>
+      <p class="lead">키워드 하나만 넣으면 1초 만에 <strong>월검색량 · 블로그 문서수 · 황금비율 · 포화도 등급 · 연관 키워드 TOP 10</strong>까지 한 번에 보여드려요.</p>
+    </section>
+
+    <section class="search-card" aria-label="키워드 검색">
+      <form id="search-form" autocomplete="off">
+        <label for="kw-input" class="sr-only">분석할 키워드</label>
+        <div class="search-row">
+          <input id="kw-input" name="keyword" type="search" maxlength="40" placeholder="키워드를 입력하세요 (예: 중도상환수수료계산기)" enterkeyhint="search" required>
+          <button id="kw-submit" type="submit">황금비율 판독</button>
+        </div>
+      </form>
+      <div class="examples" id="examples">
+        <span class="examples-label">예시:</span>
+        [[examplesHtml]]
+      </div>
+      <p class="search-hint">네이버 검색광고 월검색량 + 네이버 블로그 문서수 기준 · 무료 · 회원가입 없음</p>
+    </section>
+
+    <!-- 상단 디스플레이 광고 -->
+    <aside class="ad-wrap" aria-label="광고">
+      <span class="ad-label">광고</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="[[ad.client]]" data-ad-slot="[[ad.top]]" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+
+    <div id="kw-error" class="error-banner" role="alert" hidden></div>
+
+    <section id="result" class="result-card" aria-live="polite" hidden>
+      <div class="result-head">
+        <div>
+          <p class="result-eyebrow">판독 결과 <span id="cache-badge" class="cache-badge" hidden></span></p>
+          <h2 id="result-keyword">—</h2>
+        </div>
+        <div class="grade-pill" id="grade-pill" data-grade="D">
+          <span class="grade-letter" id="grade-letter">D</span>
+          <span class="grade-text"><strong id="grade-label">포화</strong><small>포화도 등급</small></span>
+        </div>
+      </div>
+
+      <div class="ratio-block">
+        <div class="ratio-main">
+          <p class="ratio-caption">황금비율 <span>(월검색량 ÷ 블로그 문서수)</span></p>
+          <p class="ratio-value" id="ratio-value">0.000</p>
+          <p class="ratio-desc" id="grade-desc">—</p>
+        </div>
+        <div class="grade-meter" aria-hidden="true">
+          <div class="meter-track">
+            <span class="meter-seg seg-d">D</span><span class="meter-seg seg-c">C</span><span class="meter-seg seg-b">B</span><span class="meter-seg seg-a">A</span><span class="meter-seg seg-s">S</span>
+            <span class="meter-marker" id="meter-marker"></span>
+          </div>
+          <div class="meter-legend"><span>0</span><span>0.01</span><span>0.03</span><span>0.07</span><span>0.20↑</span></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-label">PC 월검색량</span><strong id="stat-pc">0</strong></div>
+        <div class="stat"><span class="stat-label">모바일 월검색량</span><strong id="stat-mobile">0</strong></div>
+        <div class="stat stat-accent"><span class="stat-label">월검색량 합계</span><strong id="stat-total">0</strong></div>
+        <div class="stat"><span class="stat-label">블로그 문서수</span><strong id="stat-blog">0</strong></div>
+        <div class="stat"><span class="stat-label">검색광고 경쟁</span><strong id="stat-comp">—</strong></div>
+        <div class="stat"><span class="stat-label">월평균 클릭 (PC+모바일)</span><strong id="stat-clicks">0</strong></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="btn-copy" class="btn-ghost">📋 결과 복사</button>
+        <button type="button" id="btn-csv" class="btn-ghost">⬇️ CSV 다운로드</button>
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+      </div>
+
+      <div class="related">
+        <h3>연관 키워드 TOP 10</h3>
+        <p class="related-sub">검색량 합계가 큰 연관 키워드예요. 키워드를 누르면 바로 판독합니다.</p>
+        <div class="table-scroll">
+          <table class="related-table">
+            <thead><tr><th>#</th><th>키워드</th><th>PC</th><th>모바일</th><th>합계</th><th></th></tr></thead>
+            <tbody id="related-body"></tbody>
+          </table>
+        </div>
+        <p class="related-empty" id="related-empty" hidden>연관 키워드가 없어요. 다른 키워드로 시도해 보세요.</p>
+      </div>
+      <p class="result-foot" id="result-foot">기준: 네이버 검색광고 키워드도구 월간 평균 · 네이버 블로그 검색 문서수</p>
+    </section>
+
+    <!-- 중간 인아티클 광고 -->
+    <aside class="ad-wrap ad-wrap-mid" aria-label="광고">
+      <span class="ad-label">광고</span>
+      <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="[[ad.client]]" data-ad-slot="[[ad.mid]]"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+
+    <section id="board" class="board-card">
+      <div class="section-head">
+        <div>
+          <h2>오늘의 틈새 키워드 TOP 5</h2>
+          <p>사람들이 실제로 조회한 키워드 기록(D1)에서 황금비율이 높은 순서예요. 기록이 적으면 추천 씨앗 키워드로 채워요.</p>
+        </div>
+        <div class="board-tabs" role="tablist" aria-label="보드 기준">
+          <button type="button" class="board-tab is-active" id="tab-niche" role="tab" aria-selected="true">틈새 TOP 5</button>
+          <button type="button" class="board-tab" id="tab-popular" role="tab" aria-selected="false">인기 조회 TOP 5</button>
+        </div>
+      </div>
+      <div class="table-scroll" id="board-niche-table">
+        <table class="board-table">
+          <thead><tr><th>순위</th><th>키워드</th><th>황금비율</th><th>등급</th><th>월검색량</th><th>조회</th></tr></thead>
+          <tbody id="board-niche"></tbody>
+        </table>
+      </div>
+      <div class="table-scroll" id="board-popular-table" hidden>
+        <table class="board-table">
+          <thead><tr><th>순위</th><th>키워드</th><th>황금비율</th><th>등급</th><th>월검색량</th><th>조회</th></tr></thead>
+          <tbody id="board-popular"></tbody>
+        </table>
+      </div>
+      <p class="board-empty" id="board-popular-empty" hidden>아직 인기 조회 기록이 없어요. 첫 키워드를 판독해 보세요!</p>
+      <p class="board-meta" id="board-meta">불러오는 중…</p>
+    </section>
+
+    <section id="guide" class="guide-card">
+      <h2>황금비율·포화도 등급 보는 법</h2>
+      <p class="formula">[[formula]]</p>
+      <div class="table-scroll">
+        <table class="grade-table">
+          <thead><tr><th>등급</th><th>이름</th><th>황금비율</th><th>어떤 키워드인가요?</th></tr></thead>
+          <tbody>[[gradeRowsHtml]]</tbody>
+        </table>
+      </div>
+      <ul class="guide-notes">[[guideNotesHtml]]</ul>
+    </section>
+
+    <section id="faq" class="faq-card">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">[[faqHtml]]</div>
+    </section>
+
+    <!-- 하단 멀티플렉스 광고 -->
+    <aside class="ad-wrap ad-wrap-bottom" aria-label="광고">
+      <span class="ad-label">광고</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="[[ad.client]]" data-ad-slot="[[ad.bottom]]"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>키워드 황금비율 판독기</strong> · kw.1yeol.com</p>
+      <p class="footer-links"><a href="/privacy">개인정보처리방침</a> · <a href="#top">맨 위로</a></p>
+      <p class="footer-note">검색량·연관 키워드는 네이버 검색광고 키워드도구의 월간 평균, 문서수는 네이버 블로그 검색 결과 기준입니다. 네이버와 제휴·보증 관계가 없는 독립 도구이며, 실제 검색 결과와 시점에 따라 수치가 조금 다를 수 있어요.</p>
+      <p class="footer-copy">© 2026 kw.1yeol.com</p>
+    </div>
+  </footer>
+</body>
+</html>
