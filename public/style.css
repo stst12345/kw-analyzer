@@ -401,7 +401,18 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .golden-date-info { display: none; }
   .golden-search-row .golden-search { flex: 1 1 100%; }
   .golden-card { padding: 15px; border-radius: 15px; }
-  .golden-table td.gk-kw { min-width: 180px; }
+  .golden-table, .golden-table tbody { display: block; width: 100%; }
+  .golden-table thead { display: none; }
+  .golden-table tr {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px;
+    padding: 10px 2px; border-bottom: 1px solid var(--line);
+  }
+  .golden-table td { display: block; padding: 0; border: 0; white-space: nowrap; }
+  .golden-table td.rank { order: 1; }
+  .golden-table td.gk-kw { order: 2; flex: 1 1 calc(100% - 40px); min-width: 0; white-space: normal; }
+  .golden-table td.num { order: 3; text-align: left; font-size: 12.5px; color: var(--ink-soft); }
+  .golden-table td.num::before { content: attr(data-label) " "; color: var(--ink-mute); font-size: 11px; font-weight: 700; }
+  .golden-table td.gk-actions { order: 4; margin-left: auto; }
   .golden-promo-card { padding: 15px; }
   .golden-promo-card .btn-ghost { width: 100%; justify-content: center; }
 }

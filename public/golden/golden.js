@@ -48,9 +48,9 @@
       '<td class="rank">' + escapeHtml(it.rank) + '</td>' +
       '<td class="gk-kw"><strong class="gk-keyword">' + escapeHtml(it.keyword) + '</strong>' +
       '<span class="gk-meta">' + escapeHtml(metaBits.join(' · ')) + '</span></td>' +
-      '<td class="num">' + escapeHtml(formatNumber(it.search)) + '</td>' +
-      '<td class="num">' + escapeHtml(formatNumber(it.docs)) + '</td>' +
-      '<td class="num">' + ratioCell + '</td>' +
+      '<td class="num" data-label="월검색량">' + escapeHtml(formatNumber(it.search)) + '</td>' +
+      '<td class="num" data-label="문서수">' + escapeHtml(formatNumber(it.docs)) + '</td>' +
+      '<td class="num" data-label="황금비율">' + ratioCell + '</td>' +
       '<td class="gk-actions">' +
       '<a class="mini-analyze" href="' + escapeHtml(url) + '" data-analyze="' + escapeHtml(it.keyword) + '">분석</a>' +
       '<button type="button" class="mini-copy" data-copy="' + escapeHtml(it.keyword) + '">복사</button>' +
