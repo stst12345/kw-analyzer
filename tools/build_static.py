@@ -8,6 +8,7 @@ public에 직접 둔다.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import pathlib
@@ -26,6 +27,13 @@ PH = re.compile(r"\[\[([A-Za-z0-9_.]+)\]\]")
 
 def esc(s: str) -> str:
     return html.escape(str(s), quote=True)
+
+
+def asset_ver(path: pathlib.Path) -> str:
+    """정적 자산 캐시 버스터 — Cloudflare Pages 엗지 캐시(4시간)를 피하려고 참조 URL에 내용 해시를 붙인다."""
+    if not path.is_file():
+        return "0"
+    return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
 
 def build_jsonld() -> dict:
@@ -119,7 +127,12 @@ def main() -> None:
         f'<details class="faq-item"><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>'
         for f in DATA["faq"]
     )
+    data_js = build_data_js()
+    data_ver = hashlib.md5(data_js.encode("utf-8")).hexdigest()[:8]
     mapping = {
+        "styleVer": asset_ver(PUBLIC / "style.css"),
+        "appVer": asset_ver(PUBLIC / "app.js"),
+        "dataVer": data_ver,
         "title": esc(site["title"]),
         "description": esc(site["description"]),
         "shortDescription": esc(site["shortDescription"]),
@@ -139,9 +152,9 @@ def main() -> None:
     template = (TOOLS / "index.template.html").read_text(encoding="utf-8")
     index_html = render(template, mapping, build_jsonld())
     (PUBLIC / "index.html").write_text(index_html, encoding="utf-8")
-    (PUBLIC / "data.js").write_text(build_data_js(), encoding="utf-8")
+    (PUBLIC / "data.js").write_text(data_js, encoding="utf-8")
     print("wrote public/index.html", len(index_html), "bytes")
-    print("wrote public/data.js", len(build_data_js()), "bytes")
+    print("wrote public/data.js", len(data_js), "bytes")
 
 
 if __name__ == "__main__":

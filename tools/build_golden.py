@@ -10,6 +10,7 @@ data/golden/*.json (원본) →
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import pathlib
@@ -63,6 +64,12 @@ FAQ = [
 
 def esc(s) -> str:
     return html.escape(str(s), quote=True)
+
+
+def asset_ver(path: pathlib.Path) -> str:
+    if not path.is_file():
+        return "0"
+    return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
 
 def fmt_count(n) -> str:
@@ -150,6 +157,8 @@ def render_template(index: dict, payloads: dict) -> str:
     )
 
     mapping = {
+        "styleVer": esc(asset_ver(PUBLIC / "style.css")),
+        "goldenJsVer": esc(asset_ver(PUBLIC / "golden" / "golden.js")),
         "title": esc(title),
         "description": esc(description),
         "canonical": esc(GOLDEN_URL),
