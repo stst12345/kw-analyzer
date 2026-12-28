@@ -63,6 +63,7 @@ a:hover { text-decoration: underline; }
 .site-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .site-nav a { color: var(--ink-soft); font-size: 13.5px; font-weight: 600; padding: 7px 9px; border-radius: 9px; }
 .site-nav a:hover { background: var(--primary-soft); color: var(--primary-strong); text-decoration: none; }
+.site-nav a.is-current { background: var(--primary-soft); color: var(--primary-strong); }
 .back-link { font-size: 14px; font-weight: 700; color: var(--primary); }
 
 /* ── 히어로 ── */
@@ -289,6 +290,91 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .notfound { text-align: center; padding-top: 60px; }
 .notfound h1 { font-size: 64px; margin: 0; color: var(--primary); }
 
+/* ── 황금키워드 날짜별 모음 (/golden/) ── */
+.golden-hero .golden-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+.golden-stats span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); border: 1px solid var(--line); }
+.golden-stats strong { color: var(--primary-strong); }
+
+.golden-controls {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px 18px; margin: 8px 0 18px;
+}
+.golden-control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+.golden-control-row:last-of-type { margin-bottom: 0; }
+.golden-label { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--ink-mute); letter-spacing: .02em; min-width: 52px; }
+.golden-select {
+  height: 44px; padding: 0 34px 0 13px; border: 2px solid var(--line); border-radius: 12px;
+  background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer; max-width: 100%;
+}
+.golden-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(11, 93, 122, 0.12); }
+.golden-date-info { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--surface-soft);
+  color: var(--ink-soft); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+}
+.filter-chip:hover { border-color: var(--primary); color: var(--primary-strong); background: var(--primary-soft); }
+.filter-chip.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.filter-chip .chip-count { font-size: 11.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(16, 42, 58, 0.08); color: inherit; }
+.filter-chip.is-active .chip-count { background: rgba(255, 255, 255, 0.22); }
+.golden-search-row .golden-search {
+  flex: 1 1 220px; min-width: 0; height: 46px; padding: 0 14px; border: 2px solid var(--line); border-radius: 12px;
+  background: var(--surface-soft); font: inherit; font-size: 15.5px; font-weight: 600; color: var(--ink);
+  -webkit-appearance: none; appearance: none;
+}
+.golden-search::placeholder { color: var(--ink-mute); font-weight: 500; }
+.golden-search:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(11, 93, 122, 0.12); }
+.golden-status { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-mute); }
+
+.golden-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 20px; margin: 0 0 22px;
+}
+.golden-count-pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-strong); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.golden-table th:first-child, .golden-table td:first-child { padding-left: 10px; }
+.golden-table td.rank { font-weight: 800; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+.golden-table tr[data-cat] td.rank::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  margin-right: 5px; vertical-align: middle; background: var(--ink-mute);
+}
+.golden-table tr[data-cat="golden"] td.rank::before { background: var(--b); }
+.golden-table tr[data-cat="life"] td.rank::before { background: var(--s); }
+.golden-table tr[data-cat="knowledge"] td.rank::before { background: var(--a); }
+.golden-table tr[data-cat="issue"] td.rank::before { background: var(--c); }
+.golden-table tr[data-cat="shop"] td.rank::before { background: #8e44ad; }
+.golden-table td.gk-kw { white-space: normal; min-width: 230px; }
+.gk-keyword { display: block; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.gk-meta { display: block; margin-top: 1px; font-size: 11.5px; color: var(--ink-mute); font-weight: 600; }
+.gk-muted { color: var(--ink-mute); }
+.golden-table td.gk-actions { white-space: nowrap; }
+.golden-table .mini-analyze { display: inline-flex; align-items: center; text-decoration: none; padding: 5px 10px; margin-right: 4px; }
+.golden-table .mini-analyze:hover { text-decoration: none; }
+.mini-copy {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft); border-radius: 8px;
+  padding: 4px 9px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.mini-copy:hover { border-color: var(--primary); color: var(--primary-strong); background: var(--primary-soft); }
+.mini-copy[data-copied="1"] { background: var(--s); border-color: var(--s); color: #fff; }
+.golden-empty { margin: 14px 0 0; padding: 16px; border-radius: var(--radius-sm); background: var(--surface-soft); border: 1px dashed var(--line); text-align: center; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+.golden-note { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-mute); line-height: 1.55; }
+.golden-steps { margin: 12px 0 14px; padding-left: 20px; color: var(--ink-soft); font-size: 14px; }
+.golden-steps li { margin-bottom: 6px; }
+.golden-steps strong { color: var(--ink); }
+.golden-guide .formula { margin-top: 4px; }
+
+/* 홈 → 황금키워드 안내 카드 */
+.golden-promo-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
+  background: linear-gradient(135deg, #f0f8fc, #fff7e6); border: 1px solid #d7eaf2;
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 20px; margin: 0 0 22px;
+}
+.golden-promo-card .eyebrow { margin: 0 0 6px; }
+.golden-promo-card h2 { margin: 0 0 4px; font-size: clamp(18px, 2.6vw, 22px); letter-spacing: -0.02em; }
+.golden-promo-card p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.golden-promo-card .btn-ghost { flex: 0 0 auto; }
+
 /* ── 모바일 ── */
 @media (max-width: 760px) {
   .wrap { padding: 0 14px; }
@@ -309,6 +395,15 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .grade-table td:last-child { min-width: 160px; }
   .board-tabs { width: 100%; }
   .board-tab { flex: 1 1 0; }
+  .golden-controls { padding: 13px 14px; }
+  .golden-control-row .golden-label { min-width: 100%; margin-bottom: -2px; }
+  .golden-select { flex: 1 1 auto; width: 100%; }
+  .golden-date-info { display: none; }
+  .golden-search-row .golden-search { flex: 1 1 100%; }
+  .golden-card { padding: 15px; border-radius: 15px; }
+  .golden-table td.gk-kw { min-width: 180px; }
+  .golden-promo-card { padding: 15px; }
+  .golden-promo-card .btn-ghost { width: 100%; justify-content: center; }
 }
 @media (max-width: 380px) {
   .stat-grid { grid-template-columns: 1fr 1fr; }

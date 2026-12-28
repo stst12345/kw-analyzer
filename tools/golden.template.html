@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[title]]</title>
+  <meta name="description" content="[[description]]">
+  <link rel="canonical" href="[[canonical]]">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="[[adClient]]">
+  <meta name="theme-color" content="#0b3d5c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="키워드 황금비율 판독기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="[[title]]">
+  <meta property="og:description" content="[[description]]">
+  <meta property="og:url" content="[[canonical]]">
+  <meta property="og:image" content="[[ogImage]]">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[[title]]">
+  <meta name="twitter:description" content="[[description]]">
+  <meta name="twitter:image" content="[[ogImage]]">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=[[adClient]]" crossorigin="anonymous"></script>
+  <script type="application/ld+json"><!--JSONLD--></script>
+  <script src="/golden/golden.js" defer></script>
+</head>
+<body class="golden-page">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">🔍 <span>키워드 황금비율 판독기</span></a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/golden/" class="is-current" aria-current="page">황금키워드</a>
+        <a href="/#board">오늘의 틈새</a>
+        <a href="/#guide">등급 안내</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/privacy">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero golden-hero">
+      <p class="eyebrow">매일 저녁 10시 수집 · 날짜별 황금키워드</p>
+      <h1>황금키워드 날짜별 모음</h1>
+      <p class="lead">매일 공개 키워드에서 추려낸 <strong>황금키워드 100개</strong>를 날짜별로 모았어요. 날짜·카테고리·검색어로 찾고, <strong>분석</strong> 버튼 한 번으로 최신 황금비율까지 판독하세요.</p>
+      <p class="golden-stats"><span>수집 <strong>[[dateCount]]일</strong></span><span>총 <strong>[[totalCount]]개</strong></span><span><strong>[[rangeText]]</strong></span></p>
+    </section>
+
+    <section class="golden-controls" aria-label="황금키워드 필터">
+      <div class="golden-control-row golden-date-row">
+        <label class="golden-label" for="date-select">수집 날짜</label>
+        <select id="date-select" class="golden-select" aria-label="수집 날짜 선택">
+          [[dateOptionsHtml]]
+        </select>
+        <span class="golden-date-info" id="date-summary">최신 [[latestDate]] · [[latestCount]]개</span>
+      </div>
+      <div class="golden-control-row">
+        <span class="golden-label" id="cat-label">카테고리</span>
+        <div class="chip-row" id="category-chips" role="group" aria-labelledby="cat-label">
+          [[categoryChipsHtml]]
+        </div>
+      </div>
+      <div class="golden-control-row golden-search-row">
+        <label class="golden-label" for="golden-search">검색</label>
+        <input id="golden-search" class="golden-search" type="search" maxlength="40" placeholder="이 날짜의 키워드 검색 (예: 연말정산)" enterkeyhint="search" autocomplete="off">
+      </div>
+      <p class="golden-status" id="golden-status" aria-live="polite">[[latestCount]]개 중 [[latestCount]]개 표시</p>
+    </section>
+
+    <!-- 목록 위 디스플레이 광고 -->
+    <aside class="ad-wrap" aria-label="광고">
+      <span class="ad-label">광고</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="[[adClient]]" data-ad-slot="[[adTop]]" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+
+    <section id="golden-list" class="golden-card" aria-label="날짜별 황금키워드 목록">
+      <div class="section-head">
+        <div>
+          <h2 id="list-title">[[latestDate]] 황금키워드 [[latestCount]]개</h2>
+          <p>번호 · 키워드 · 월검색량 · 블로그 문서수 · 황금비율(월검색량 ÷ 문서수) 순서예요. <strong>분석</strong>을 누르면 판독기에서 최신 수치를 바로 확인합니다.</p>
+        </div>
+        <span class="golden-count-pill" id="list-count">[[latestCount]]개</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="golden-table">
+          <thead>
+            <tr><th>순위</th><th>키워드</th><th class="num">월검색량</th><th class="num">문서수</th><th class="num">황금비율</th><th>분석 · 복사</th></tr>
+          </thead>
+          <tbody id="golden-body">
+[[rowsHtml]]
+          </tbody>
+        </table>
+      </div>
+      <p class="golden-empty" id="golden-empty" hidden>조건에 맞는 키워드가 없어요. 다른 날짜·카테고리로 찾아보거나 검색어를 지워 보세요.</p>
+      <p class="golden-note">월검색량·문서수는 수집 시점 기준이에요. 숫자가 <strong>—</strong>인 키워드는 실시간 급상승·홈판 실시간처럼 수집원이 수치를 제공하지 않은 경우예요. <strong>분석</strong>을 누르면 지금 수치를 판독합니다.</p>
+
+      <!-- 목록 아래 인아티클 광고 -->
+      <aside class="ad-wrap ad-wrap-mid" aria-label="광고">
+        <span class="ad-label">광고</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="[[adClient]]" data-ad-slot="[[adMid]]"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </aside>
+    </section>
+
+    <section class="guide-card golden-guide">
+      <h2>황금키워드, 이렇게 쓰면 좋아요</h2>
+      <ol class="golden-steps">
+        <li><strong>날짜와 카테고리로 고르기</strong> — 그날 새로 뜬 키워드를 황금키워드 · 생활/금융 · 지식/IT · 이슈 · 쇼핑/쿠팡으로 나눠 보여드려요.</li>
+        <li><strong>「분석」으로 최신 수치 확인</strong> — 목록의 수치는 수집 시점 값이에요. 판독기로 이동하면 지금의 월검색량 · 문서수 · 황금비율 · 포화도 등급 · 연관 키워드 TOP 10을 바로 계산합니다.</li>
+        <li><strong>「복사」로 글감에 붙이기</strong> — 마음에 드는 키워드는 복사해서 제목·메모·시트에 바로 붙여 넣으세요.</li>
+      </ol>
+      <p class="formula">황금비율 = (PC 월검색량 + 모바일 월검색량) ÷ 네이버 블로그 문서수</p>
+      <p class="golden-note">[[sourceNote]]</p>
+    </section>
+
+    <section id="faq" class="faq-card">
+      <h2>황금키워드 자주 묻는 질문</h2>
+      <div class="faq-list">[[faqHtml]]</div>
+    </section>
+
+    <!-- 하단 멀티플렉스 광고 -->
+    <aside class="ad-wrap ad-wrap-bottom" aria-label="광고">
+      <span class="ad-label">광고</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="[[adClient]]" data-ad-slot="[[adBottom]]"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>키워드 황금비율 판독기</strong> · kw.1yeol.com</p>
+      <p class="footer-links"><a href="/">황금비율 판독기</a> · <a href="/golden/">황금키워드 모음</a> · <a href="/privacy">개인정보처리방침</a> · <a href="#top">맨 위로</a></p>
+      <p class="footer-note">황금키워드는 매일 밤 10시 공개 키워드 자료에서 새 키워드 100개를 추려 날짜별로 정리한 목록입니다. 월검색량·문서수는 수집 시점 기준이며, 실제 검색 결과와 시점에 따라 조금 다를 수 있어요.</p>
+      <p class="footer-copy">© 2026 kw.1yeol.com</p>
+    </div>
+  </footer>
+</body>
+</html>

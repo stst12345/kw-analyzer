@@ -59,6 +59,7 @@ def build_jsonld() -> dict:
                     "연관 키워드 TOP 10",
                     "결과 복사·CSV 다운로드",
                     "오늘의 틈새 키워드 TOP 5",
+                    "날짜별 황금키워드 모음",
                 ],
             },
             {"@type": "FAQPage", "inLanguage": "ko", "mainEntity": faq},
@@ -108,6 +109,12 @@ def main() -> None:
         for g in DATA["grades"]
     )
     guide_notes = "\n        ".join(f"<li>{esc(n)}</li>" for n in DATA["guide"]["notes"])
+    golden_summary = ""
+    golden_index_path = ROOT / "data" / "golden" / "index.json"
+    if golden_index_path.is_file():
+        gi = json.loads(golden_index_path.read_text(encoding="utf-8"))
+        if gi.get("total"):
+            golden_summary = f"{gi['total']:,}개 · {gi.get('dateCount', len(gi.get('dates', [])))}일 수집"
     faq_html = "\n      ".join(
         f'<details class="faq-item"><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>'
         for f in DATA["faq"]
@@ -127,6 +134,7 @@ def main() -> None:
         "guideNotesHtml": guide_notes,
         "faqHtml": faq_html,
         "formula": esc(DATA["guide"]["formula"]),
+        "goldenSummary": esc(golden_summary),
     }
     template = (TOOLS / "index.template.html").read_text(encoding="utf-8")
     index_html = render(template, mapping, build_jsonld())

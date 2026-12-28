@@ -130,10 +130,73 @@ def main():
     check_true("privacy 개인정보처리방침", "개인정보처리방침" in privacy_html and "kw.1yeol.com" in privacy_html)
     check_true("privacy 핵심 문구", all(k in privacy_html for k in ("IP 해시", "7일", "AdSense", "네이버")))
     check_true("robots Sitemap", "Sitemap: https://kw.1yeol.com/sitemap.xml" in robots and "Disallow: /api/" in robots)
-    check_true("sitemap URL 2개", sitemap.count("<loc>") == 2 and "https://kw.1yeol.com/" in sitemap and "https://kw.1yeol.com/privacy" in sitemap)
+    check_true("sitemap URL 3개", sitemap.count("<loc>") == 3 and "https://kw.1yeol.com/" in sitemap and "https://kw.1yeol.com/privacy" in sitemap and "https://kw.1yeol.com/golden/" in sitemap)
     check_true("ads.txt", ads_txt.strip() == "google.com, pub-3132562341790872, DIRECT, f08c47fec0942fa0")
     check_true("_headers no-store api", "/api/*" in headers)
     check_true("404.html", "404" in html_404 and "키워드 황금비율 판독기" in html_404)
+
+    # ── 2b. 황금키워드 날짜별 모음 정적 산출물 ──
+    golden_html_path = pub / "golden" / "index.html"
+    check_true("golden/index.html 존재", golden_html_path.is_file())
+    golden_html = golden_html_path.read_text(encoding="utf-8") if golden_html_path.is_file() else ""
+    golden_index = json.loads((pub / "data" / "golden" / "index.json").read_text(encoding="utf-8"))
+    check_true("index 황금키워드 네비", 'href="/golden/"' in index_html)
+    check_true("golden canonical", '<link rel="canonical" href="https://kw.1yeol.com/golden/">' in golden_html)
+    check_true("golden title", "<title>황금키워드 날짜별 모음" in golden_html)
+    check_true("golden h1 하나", golden_html.count("<h1>") == 1 and "<h1>황금키워드 날짜별 모음</h1>" in golden_html)
+    check_true("golden 애드센스 로더 1회", golden_html.count("adsbygoogle.js?client=ca-pub-3132562341790872") == 1)
+    check_true("golden 슬롯 3개", all(f'data-ad-slot="{s}"' in golden_html for s in slots.values()))
+    check_true("golden push 3회", golden_html.count("(adsbygoogle = window.adsbygoogle || []).push({});") == 3)
+    check_true("golden placeholder 잔여 없음", "[[" not in golden_html)
+    check_true("golden 스크립트 링크", '<script src="/golden/golden.js" defer></script>' in golden_html)
+    check_true("golden 날짜 선택 10개", golden_html.count('<option value="20') == 10)
+    check_true("golden 카테고리 칩 6개(전체+5)", golden_html.count('class="filter-chip') == 6)
+    check_true("golden JSON-LD", golden_html.count('application/ld+json') == 1)
+    raw_gld = golden_html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+    gld = json.loads(raw_gld.replace("<\\/", "</"))
+    gtypes = [n.get("@type") for n in gld["@graph"]]
+    check("golden JSON-LD 타입", gtypes, ["CollectionPage", "BreadcrumbList", "FAQPage"])
+    item_list = [n for n in gld["@graph"] if n.get("@type") == "CollectionPage"][0]["mainEntity"]
+    check("golden JSON-LD 항목 수", item_list["numberOfItems"], golden_index["dates"][-1]["count"])
+    check_true("golden 정적 행 = 최신 날짜 개수", golden_html.count('<tr data-cat=') == golden_index["dates"][-1]["count"])
+    check_true("golden 페이지 비밀값 없음", all(k not in golden_html for k in ("NAVER_", "X-Signature", "cfut_")))
+    check_true("_headers golden 캐시", "/data/golden/*" in headers and "/golden/golden.js" in headers)
+
+    # ── 2c. 황금키워드 데이터 무결성 ──
+    gdir = ROOT / "data" / "golden"
+    check("golden 날짜 수", len(golden_index["dates"]), 10)
+    check("golden 총 키워드", golden_index["total"], 1000)
+    check("golden 최신 날짜", golden_index["latest"], "2026-12-27")
+    check("golden 카테고리 수", len(golden_index["categories"]), 5)
+    check("golden 카테고리 id", [c["id"] for c in golden_index["categories"]], ["golden", "life", "knowledge", "issue", "shop"])
+    g_all_kw = []
+    g_bad = 0
+    g_missing = 0
+    for d in golden_index["dates"]:
+        p = json.loads((gdir / f"{d['date']}.json").read_text(encoding="utf-8"))
+        p_pub = json.loads((pub / "data" / "golden" / f"{d['date']}.json").read_text(encoding="utf-8"))
+        if p != p_pub:
+            g_bad += 1
+        if p["count"] != 100 or len(p["items"]) != 100:
+            g_bad += 1
+        if [it["rank"] for it in p["items"]] != list(range(1, 101)):
+            g_bad += 1
+        for it in p["items"]:
+            g_all_kw.append(it["keyword"])
+            if it["category"] not in ("golden", "life", "knowledge", "issue", "shop") or not it["keyword"]:
+                g_bad += 1
+            if it["search"] is None:
+                g_missing += 1
+            elif it["docs"] and abs(it["ratio"] - round(it["search"] / it["docs"], 4)) > 1e-9:
+                g_bad += 1
+            allowed = {"rank", "keyword", "search", "docs", "ratio", "category", "source", "topic", "note"}
+            if set(it) - allowed:
+                g_bad += 1
+    check("golden 데이터 이상 없음", g_bad, 0)
+    check("golden 고유 키워드", len(set(g_all_kw)), 1000)
+    check_true("golden 수치 미기재 항목 존재(실시간 등)", g_missing > 0, str(g_missing))
+    check_true("golden index 카테고리 합 = 총계", sum(golden_index["categoryTotals"].values()) == golden_index["total"])
+
 
     # ── 3. Python 순수 로직 ──
     check("normalize 기본", normalize_keyword("  연말정산  환급금 "), "연말정산 환급금")

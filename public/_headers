@@ -15,5 +15,11 @@
 /og-image.png
   Cache-Control: public, max-age=86400
 
+/golden/golden.js
+  Cache-Control: public, max-age=3600
+
+/data/golden/*
+  Cache-Control: public, max-age=600
+
 /api/*
   Cache-Control: no-store
