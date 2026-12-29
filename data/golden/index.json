@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-29T08:19:15+09:00",
- "latest": "2026-12-27",
- "total": 1000,
- "dateCount": 10,
+ "generatedAt": "2026-12-29T22:16:08+09:00",
+ "latest": "2026-12-29",
+ "total": 1100,
+ "dateCount": 11,
  "dates": [
   {
    "date": "2026-12-14",
@@ -113,6 +113,17 @@
     "issue": 21,
     "shop": 17
    }
+  },
+  {
+   "date": "2026-12-29",
+   "count": 100,
+   "categories": {
+    "golden": 19,
+    "life": 22,
+    "knowledge": 26,
+    "issue": 19,
+    "shop": 14
+   }
   }
  ],
  "categories": [
@@ -143,11 +154,11 @@
   }
  ],
  "categoryTotals": {
-  "golden": 214,
-  "life": 281,
-  "knowledge": 179,
-  "issue": 176,
-  "shop": 150
+  "golden": 233,
+  "life": 303,
+  "knowledge": 205,
+  "issue": 195,
+  "shop": 164
  },
  "sourceNote": "구글 독스 「키워드 」의 날짜별 수집 구역([YYYY-MM-DD 추가 N개])에 기록된 검색 키워드·월검색량·블로그 문서수·출처 분류만 옮긴 목록입니다. 수치는 수집 시점 기준이며, 최신 수치는 「분석」 버튼으로 판독기에서 확인하세요."
 }
